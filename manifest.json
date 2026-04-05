@@ -1,0 +1,55 @@
+﻿{
+  "manifest_version": 3,
+  "name": "BetAnalítico Pro",
+  "version": "1.0.0",
+  "description": "Análise inteligente de apostas esportivas para a Betano Brasil.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.betano.bet.br/*",
+    "https://*.betano.com.br/*",
+    "https://*.betano.com/*",
+    "https://*.betano.bet/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": ["assets/content_main_loader.js"],
+      "matches": [
+        "https://*.betano.bet.br/*",
+        "https://*.betano.com.br/*",
+        "https://*.betano.com/*",
+        "https://*.betano.bet/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "128": "icons/icon128.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "BetAnalítico Pro"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "128": "icons/icon128.png",
+    "48": "icons/icon48.png"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://*.betano.bet.br/*",
+        "https://*.betano.com.br/*",
+        "https://*.betano.com/*",
+        "https://*.betano.bet/*"
+      ],
+      "resources": ["assets/*"]
+    }
+  ]
+}
